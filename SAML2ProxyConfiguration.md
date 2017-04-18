@@ -8,3 +8,5 @@ Project offers two example files for SAML2 proxy flow and beans. These files sho
 As the user is returning from the authenticating IdP Stepup-proxy intercepts the process and performs a check on the originally requested authentication context class. If that original authentication context class indicated that MFA is required proxy directs the user to MFA authentication flow. This process is controlled by following beans:
 
 ## CheckRequestedAuthenticationContext   
+```
+```
