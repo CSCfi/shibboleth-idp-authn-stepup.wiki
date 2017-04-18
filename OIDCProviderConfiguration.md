@@ -2,7 +2,7 @@ Stepup-proxy may serve as a OIDC provider to serve requests to perform MFA. Depl
 
 Project offers two example files for OIDC flow and beans. These files should be adapted to suite your deployment scenario.
 
-* [mfarequest-flows.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/oidc/mfarequest/mfarequest-flows.xml), example flow offered by the project.
+* [mfarequest-flow.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/oidc/mfarequest/mfarequest-flow.xml), example flow offered by the project.
 * [mfarequest-beans.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/oidc/mfarequest/mfarequest-beans.xml), example beans offered by the project.
 
 ## Bean configurations
