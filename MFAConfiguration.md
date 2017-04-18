@@ -6,3 +6,18 @@ Project offers two example files for MFA authentican flow and beans. These files
 * [mfa-beans.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/authn/mfa/mfa-beans.xml), example beans offered by the project.
 
 ## Bean configurations
+
+### InitializeStepUpChallengeContext
+This bean configures the avalaible MFA methods for the requested authentication context classes. The methods are defined by [StepUpManagers](StepUpManager). The MFA method used is defined by the first one successfully initialised StepUpManager that matches the requested authentication context class. 
+```
+<bean id="InitializeStepUpChallengeContext" class="fi.csc.idp.stepup.impl.InitializeStepUpChallengeContext"
+		scope="prototype" p:httpServletRequest-ref="shibboleth.HttpServletRequest">
+		<property name="stepUpMethods">
+			<map>
+				<entry key-ref="GoogleAuthStepUpManager" value-ref="AllStepUpContextes" />
+				<entry key-ref="SMSReceiverStepUpManager" value-ref="FooStepUpContextes" />
+				<entry key-ref="MailStepUpManager" value-ref="FooStepUpContextes" />
+			</map>
+		</property>
+</bean>
+```
