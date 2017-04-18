@@ -21,4 +21,4 @@ This bean configures the avalaible MFA methods for the requested authentication 
 		</property>
 </bean>
 ```
-See [mfa-beans.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/authn/mfa/mfa-beans.xml) for authencication context class definitions like `AllStepUpContextes`.
+See [mfa-beans.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/authn/mfa/mfa-beans.xml) for authentication context class definitions like `AllStepUpContextes`.
