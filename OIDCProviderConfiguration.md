@@ -75,4 +75,19 @@ This bean initializes the shibboleth contextes to perform the actual MFA authent
 		</property>
 </bean>
 ```
+### RespondOidcMFARequest
+This bean is configured with the private key used for signing the id token returned. The id token may be set to include also claims with values from the original request, in this example `eppn` and `mobile`. That has no other functionality but to satisfy the oidc requirement to send the values of the requested claims in response.
+```
+<bean id="RespondOidcMFARequest" class="fi.csc.idp.stepup.impl.RespondOidcMFARequest"
+		scope="prototype" p:privKey-ref="JWTPrivateKey">
+		<property name="tokenResponseClaims">
+			<list>
+				<value>eppn</value>
+				<value>mobile</value>
+			</list>
+		</property>
+</bean>
 
+<bean id="JWTPrivateKey" class="net.shibboleth.ext.spring.factory.PrivateKeyFactoryBean"
+		p:resource="../../../credentials/oidcjwkprivatekey.pem" />
+```
