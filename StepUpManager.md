@@ -6,7 +6,7 @@ Project offers two example files for MFA authentiction flow and beans. These fil
 * [mfa-beans.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/authn/mfa/mfa-beans.xml), example beans offered by the project.
 
 # Stepup Manager
-Stepup manager manages Stepup accounts of certain type. The actual type of the account depends on how stepup manager is initialized. Here are two examples from beans file.
+Stepup manager manages Stepup accounts of certain type. The actual type of the account depends on how stepup manager is initialized. Here are two examples from beans file. We make a short introduction on how to configure them.
 
 ```
 <bean id="GoogleAuthStepUpManager"
