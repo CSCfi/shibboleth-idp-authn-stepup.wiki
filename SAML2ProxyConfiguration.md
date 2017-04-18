@@ -33,7 +33,7 @@ This bean is used for determining if the originally requested authentication con
 For the next two beans to be fully utilized also bean of [InitializeShibbolethSpAuthenticationContext](https://github.com/Digipalvelutehdas/MPASSid-proxy/blob/master/idp-authn-impl-shibsp/src/main/java/fi/okm/mpass/shibboleth/authn/impl/InitializeShibbolethSpAuthenticationContext.java) needs to be configured for authentication request mapping and also used in the relevant flow. `InitializeShibbolethSpAuthenticationContext` allows us to manipulate the value of authentication context class value requested from idp based on value received in original authentication request created by sp.
 
 ## CheckProvidedAuthenticationContext
-This bean checks if the authentication context class provided by the idp is such that proxy does not need to perform MFA for the user. In the example configuration if sp has asked for a authentication context class requiring MFA and `idp.foo` has provided authentication context class `foobar3`, proxy does not perform MFA itself but trusts that `idp.foo` has done authentication as expected.
+This bean checks if the authentication context class provided by the idp is such that proxy does not need to perform MFA for the user. In the example configuration if sp has asked for a authentication context class requiring MFA and `idp.foo` has provided authentication context class `foobar3`, proxy does not perform MFA itself but trusts that `idp.foo` has done authentication as expected. This makes sense in a scenario some of the idps are capable of providing the same level authentication as the proxy (but maybe with different authentication context class value). 
 
 ```
 <bean id="CheckProvidedAuthenticationContext"
