@@ -8,6 +8,7 @@ Project offers two example files for OIDC flow and beans. These files should be 
 ## Bean configurations
 ### AttachOidcAuthenticationRequest
 In this bean you will define the OIDC provider issuer information.
+
 `<bean id="AttachOidcAuthenticationRequest" class="fi.csc.idp.stepup.impl.AttachOidcAuthenticationRequest"
 		scope="prototype" p:issuer="MyIssuerValue">
 </bean>`  
