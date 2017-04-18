@@ -8,7 +8,7 @@ Project offers two example files for MFA authentican flow and beans. These files
 ## Bean configurations
 
 ### InitializeStepUpChallengeContext
-This bean configures the availaile MFA methods for the requested authentication context classes. The actual methods used are defined by [StepUpManagers](StepUpManager). The MFA method used is defined by the first one successfully initialised StepUpManager that matches the requested authentication context class. 
+This bean configures the available MFA methods for the requested authentication context classes. The actual methods used are defined by [StepUpManagers](StepUpManager). The MFA method used is defined by the first one successfully initialised StepUpManager that matches the requested authentication context class. 
 ```
 <bean id="InitializeStepUpChallengeContext" class="fi.csc.idp.stepup.impl.InitializeStepUpChallengeContext"
 		scope="prototype" p:httpServletRequest-ref="shibboleth.HttpServletRequest">
