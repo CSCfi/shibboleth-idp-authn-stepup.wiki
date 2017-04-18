@@ -31,3 +31,12 @@ Stepup account is able to generate, send and verify the challenge. The project h
 * `SMSStepUpAccount`: Send the challenge using SMS (Twilio as provider). Has to be initialized with user `mobile` phone. 
 * `SMSReceiverStepUpAccount`: Send the challenge to user using SMS (Twilio as provider) and expect user to reply with SMS. Has to be initialized with user `mobile` phone. 
 * `GoogleAuthenticatorStepUpAccount`: Expects user to reply with TOTP code generated with seed registered to user. Has to be initialized with a key identifying the user account such as `eppn`.
+
+Now if we look at bean
+```
+<bean id="SMSStepUpAccount" class="fi.csc.idp.stepup.impl.ChallengeSenderStepUpAccount"
+		scope="prototype" p:ChallengeGenerator-ref="ChallengeGenerator"
+		p:ChallengeVerifier-ref="EqualVerifier" p:ChallengeSender-ref="SMSChallengeSender">
+</bean>
+```
+We note that only the sending method `p:ChallengeSender-ref="SMSChallengeSender"` is specific to SMS. `p:ChallengeGenerator-ref="ChallengeGenerator"` and `p:ChallengeVerifier-ref="EqualVerifier"` are generic beans also served by other type of accounts. Both of those beans are also configurable to some extent. You may have impact on the form and length of generated challenge and also how reply is verified.  
