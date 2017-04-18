@@ -61,5 +61,18 @@ This bean configuration lists uris for client jwk keysets to verify the request 
 		</property>
 	</bean>
 ```
+### BuildShibbolethContexts
+This bean initializes the shibboleth contextes to perform the actual MFA authentication flow. The configurations maps the incoming claims to shibboleth attributes. The example configuration assumes MFA authentication flow requires attributes `INTeppn` and `INTmobile` to perform and those values are received in request object in claims `eppn` and `mobile`.
 
+```
+<bean id="BuildShibbolethContexts" class="fi.csc.idp.stepup.impl.BuildShibbolethContexts"
+		scope="prototype">
+		<property name="claimToAttribute">
+			<map>
+				<entry key="eppn" value="INTeppn" />
+				<entry key="mobile" value="INTmobile" />
+			</map>
+		</property>
+</bean>
+```
 
