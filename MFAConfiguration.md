@@ -8,7 +8,7 @@ Project offers two example files for MFA authentican flow and beans. These files
 ## Bean configurations
 
 ### InitializeStepUpChallengeContext
-This bean configures the available MFA methods for the requested authentication context classes. The actual methods used are defined by [StepUpManagers](StepUpManager). The MFA method used is defined by the first one successfully initialized StepUpManager that matches the requested authentication context class. 
+This bean configures the available MFA method authentication context class list pairs. The actual methods used are defined by [StepUpManagers](StepUpManager). The MFA method used is defined by the first one successfully initialized StepUpManager that matches the requested authentication context class. 
 ```
 <bean id="InitializeStepUpChallengeContext" class="fi.csc.idp.stepup.impl.InitializeStepUpChallengeContext"
 		scope="prototype" p:httpServletRequest-ref="shibboleth.HttpServletRequest">
@@ -24,7 +24,7 @@ This bean configures the available MFA methods for the requested authentication 
 See [mfa-beans.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/authn/mfa/mfa-beans.xml) for authentication context class definitions like `AllStepUpContextes`.
 
 ### InitializeRegistrationStepUpChallengeContext
-This bean configures the available MFA methods for the requested authentication context classes for registration purposes. It may be defined for example that user needs to verify SMS based OTP in order to selfregister TOTP device. The actual methods used are defined by [StepUpManagers](StepUpManager). The MFA method used is defined by the first one successfully initialized StepUpManager that matches the requested authentication context class. 
+This bean configures the available MFA method authentication context class list pairs for registration purposes. The example flow directs user to perform registration authentication if there are no existing active MFA accounts or if user wishes to manage the MFA accounts. It may be defined for example that user needs to verify SMS based OTP in order to selfregister TOTP device. The actual methods used are defined by [StepUpManagers](StepUpManager). The MFA method used is defined by the first one successfully initialized StepUpManager that matches the requested authentication context class. 
 ```
 <bean id="InitializeRegistrationStepUpChallengeContext" class="fi.csc.idp.stepup.impl.InitializeStepUpChallengeContext"
 		scope="prototype" p:httpServletRequest-ref="shibboleth.HttpServletRequest">
