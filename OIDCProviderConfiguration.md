@@ -46,6 +46,20 @@ In this bean you may define all acceptable relying party client ids and redirect
 		</property>
 </bean>
 ``` 
+### ValidateRequestObjectOfOidcAuthenticationRequest
+This bean configuration lists uris for client jwk keysets to verify the request object signed by client. The verification can be turned off by `p:noSignatureVerify` but that is not recommended. 
 
+```
+<bean id="ValidateRequestObjectOfOidcAuthenticationRequest"
+		class="fi.csc.idp.stepup.impl.ValidateRequestObjectOfOidcAuthenticationRequest"
+		scope="prototype" p:noSignatureVerify="false">
+		<property name="JwkSetUris">
+			<map>
+				<entry key="foo" value="https://foo.bar/keyset/mfaclientkeyset.jwk" />
+				<entry key="foo2" value="https://foo2.bar/keyset/mfaclientkeyset.jwk" />
+			</map>
+		</property>
+	</bean>
+```
 
 
