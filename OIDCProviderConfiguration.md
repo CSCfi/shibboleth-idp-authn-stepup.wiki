@@ -9,16 +9,16 @@ Project offers two example files for OIDC flow and beans. These files should be 
 ### AttachOidcAuthenticationRequest
 In this bean you will define the OIDC provider issuer information.
 
-``
+```
 <bean id="AttachOidcAuthenticationRequest" class="fi.csc.idp.stepup.impl.AttachOidcAuthenticationRequest"
 		scope="prototype" p:issuer="MyIssuerValue">
 </bean>
-``  
+```  
 
 ### VerifyClientRedirectUriOfOidcAuthenticationRequest
 In this bean you will define all acceptable relying party client ids and redirect uris for them. 
 
-``
+```
 <bean id="VerifyClientRedirectUriOfOidcAuthenticationRequest"
 		class="fi.csc.idp.stepup.impl.VerifyClientRedirectUriOfOidcAuthenticationRequest"
 		scope="prototype">
@@ -45,7 +45,7 @@ In this bean you will define all acceptable relying party client ids and redirec
 			</map>
 		</property>
 </bean>
-`` 
+``` 
 
 
 
