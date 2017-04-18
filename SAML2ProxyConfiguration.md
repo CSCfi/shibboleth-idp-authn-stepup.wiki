@@ -7,6 +7,7 @@ Project offers two example files for SAML2 proxy flow and beans. These files sho
 
 As the user is returning from the authenticating IdP Stepup-proxy intercepts the process and performs a check on the originally requested authentication context class. If that original authentication context class indicated that MFA is required proxy directs the user to MFA authentication flow. Thw whole process is controlled by following beans:
 
+
 ## CheckRequestedAuthenticationContext
 This bean is used for determining if the originally requested authentication context class is such that MFA needs to be performed. MFA is performed only if originally requested authentication context class is listed as Stepup method in the bean.   
 ```
@@ -26,6 +27,31 @@ This bean is used for determining if the originally requested authentication con
 
 <bean id="foobar2" parent="shibboleth.SAML2AuthnContextClassRef"
 		c:classRef="urn:test:foobar2" />
+```
+
+## Note! Dependency to [ShipSP](https://github.com/Digipalvelutehdas/MPASSid-proxy/tree/master/idp-authn-impl-shibsp).
+For the next two beans to be fully utilized also bean of [InitializeShibbolethSpAuthenticationContext](https://github.com/Digipalvelutehdas/MPASSid-proxy/blob/master/idp-authn-impl-shibsp/src/main/java/fi/okm/mpass/shibboleth/authn/impl/InitializeShibbolethSpAuthenticationContext.java) needs to be configured for authentication request mapping and also used in the relevant flow. `InitializeShibbolethSpAuthenticationContext` allows us to manipulate the value of authentication context class value requested from idp based on value received in original authentication request created by sp.
+
+## CheckProvidedAuthenticationContext
+This bean checks if the authentication context class provided by the idp is such that proxy does not need to perform MFA for the user. In the example configuration if sp has asked for a authentication context class requiring MFA and `idp.foo` has provided authentication context class `foobar3`, proxy does not perform MFA itself but trusts that `idp.foo` has done authentication as expected.
+
+```
+<bean id="CheckProvidedAuthenticationContext"
+		class="fi.csc.idp.stepup.impl.CheckProvidedAuthenticationContext"
+		scope="prototype">
+		<property name="trustedStepupProviders">
+			<map>
+				<entry>
+					<key>
+						<value>idp.foo</value>
+					</key>
+					<list>
+						<ref bean="foobar3" />
+					</list>
+				</entry>
+			</map>
+		</property>
+</bean>
 ```
 
 ## SetRequestedAuthenticationContext
