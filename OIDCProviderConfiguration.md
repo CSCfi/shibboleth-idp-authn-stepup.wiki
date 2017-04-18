@@ -13,5 +13,36 @@ In this bean you will define the OIDC provider issuer information.
 		scope="prototype" p:issuer="MyIssuerValue">
 </bean>`  
 
+### VerifyClientRedirectUriOfOidcAuthenticationRequest
+In this bean you will define all acceptable relying party client ids and redirect uris for them. 
+
+`
+<bean id="VerifyClientRedirectUriOfOidcAuthenticationRequest"
+		class="fi.csc.idp.stepup.impl.VerifyClientRedirectUriOfOidcAuthenticationRequest"
+		scope="prototype">
+		<property name="RedirectUris">
+			<map>
+				<entry>
+					<key>
+						<value>foo</value>
+					</key>
+					<list>
+						<value>https://foo.bar/idp/Authn/SocialUserOpenIdConnectEnd
+						</value>
+					</list>
+				</entry>
+				<entry>
+					<key>
+						<value>foo2</value>
+					</key>
+					<list>
+						<value>https://foo2.bar/idp/Authn/SocialUserOpenIdConnectEnd
+						</value>
+					</list>
+				</entry>
+			</map>
+		</property>
+</bean>` 
+
 
 
