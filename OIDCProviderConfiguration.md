@@ -16,7 +16,7 @@ In this bean you will define the OIDC provider issuer information.
 ```  
 
 ### VerifyClientRedirectUriOfOidcAuthenticationRequest
-In this bean you will define all acceptable relying party client ids and redirect uris for them. 
+In this bean you may define all acceptable relying party client ids and redirect uris for them. If request contains either unlisted client id or redirect uri value user is directed to error page.
 
 ```
 <bean id="VerifyClientRedirectUriOfOidcAuthenticationRequest"
