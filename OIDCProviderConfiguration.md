@@ -47,7 +47,7 @@ In this bean you may define all acceptable relying party client ids and redirect
 </bean>
 ``` 
 ### ValidateRequestObjectOfOidcAuthenticationRequest
-This bean configuration lists uris for client jwk keysets to verify the request object signed by client. The verification can be turned off by `p:noSignatureVerify` but that is not recommended. 
+This bean configuration lists uris for client jwk keysets to verify the request object signed by client. Missing a key of failing the verification will result in error. The verification can be turned off by `p:noSignatureVerify` but that is not recommended. 
 
 ```
 <bean id="ValidateRequestObjectOfOidcAuthenticationRequest"
