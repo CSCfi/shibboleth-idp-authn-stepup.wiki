@@ -6,3 +6,20 @@ Project offers two example files for MFA authentiction flow and beans. These fil
 * [mfa-beans.xml](https://github.com/CSCfi/stepup-proxy/blob/master/idp-ssointerceptor-impl-stepup/src/main/resources/flows/authn/mfa/mfa-beans.xml), example beans offered by the project.
 
 # Stepup Manager
+Stepup manager manages Stepup accounts of certain type. The actual type of the account depends on how stepup manager is initialized. Here are two examples from beans file.
+
+```
+<bean id="GoogleAuthStepUpManager"
+		class="fi.csc.idp.stepup.impl.AttributeKeyBasedStorageStepUpAccountManager"
+		scope="prototype" p:name="TOTP" p:attributeId="INTeppn"
+		p:accountLimit="1" p:autoRemove="true" p:stepUpAccountStorage-ref="GAStepUpAccountStorage"
+		p:accountID="GoogleAuthenticatorStepUpAccount">
+</bean>
+
+<bean id="SMSStepUpManager"
+		class="fi.csc.idp.stepup.impl.AttributeTargetBasedStepUpAccountManager"
+		scope="prototype" p:name="SMS Sender" p:AttributeId="INTmobile"
+		p:AccountID="SMSStepUpAccount">
+</bean>
+```
+What you can see from both of them that they require user attribute to initialize successfully. One needs `INTeppn` and the other `INTmobile`. If the attribute is missing the methods will not be listed as available one. Google manager requires also storage support, for storing the seeds. There are also parameters for maximum amount of stored accounts and flag to allow overwriting existing account if the maximum treshold is reached. SMS manager on the other hand requires no storage at all. 
