@@ -62,7 +62,7 @@ This bean configuration lists uris for client jwk keysets to verify the request 
 	</bean>
 ```
 ### InitializeAttributeContext
-This bean initializes the attribute context to perform the actual MFA authentication flow. MFA authentication flow relies on having specific attributes resolved beforehand. The configurations maps the incoming claims to shibboleth attributes. The example configuration assumes MFA authentication flow requires attributes `INTeppn` and `INTmobile` to perform and those values are received in request object in claims `eppn` and `mobile`.
+This bean initializes the attribute context with information required to perform MFA authentication flow. MFA authentication flow relies on having specific attributes resolved beforehand. The configurations maps the incoming claims to shibboleth attributes. The example configuration assumes MFA authentication flow requires attributes `INTeppn` and `INTmobile` to perform and those values are received in request object in claims `eppn` and `mobile`.
 
 ```
 <bean id="InitializeAttributeContext" class="fi.csc.idp.stepup.impl.InitializeAttributeContext"
