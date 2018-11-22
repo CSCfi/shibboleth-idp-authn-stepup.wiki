@@ -17,6 +17,7 @@ Example:
     {"userid":"eppn@testdomain.com","account":true}
 
 Error Response is either 500 internal error or 403 carrying a response.
+
 Error Response Parameters (Code 403):
 * userid, user identifier.
 * error, description of the error
@@ -42,6 +43,7 @@ Example:
     {"userid":"eppn@testdomain.com"}
 
 Error Response is either 500 internal error or 403 carrying a response.
+
 Error Response Parameters (Code 403):
 * userid, user identifier.
 * error, description of the error
@@ -69,6 +71,7 @@ Example:
     {"userid":"eppn@testdomain.com", "value":"4Y6UTBXBQWJCI75K"}
 
 Error Response is either 500 internal error or 403 carrying a response.
+
 Error Response Parameters (Code 403):
 * userid, user identifier.
 * error, description of the error
