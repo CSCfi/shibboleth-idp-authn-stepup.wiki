@@ -2,6 +2,7 @@ User OTP secrets may be managed by a HTTP API. The API offers three methods, rea
 
 ## Read
 This method may used to query the existence of the user OTP secret.
+
 Input Parameters:
 * userid, user identifier.
 * token, token that grants permissions to manage the user.
@@ -26,7 +27,8 @@ Example:
     {"error":"token not validated to manage userid","userid":"eppn@testdomain.com"}
 
 ## Remove
-This method may used to remove the user OTP secret. 
+This method may used to remove the user OTP secret. Removing nonexisting secret is not considered an error.
+
 Input Parameters:
 * userid, user identifier.
 * token, token that grants permissions to manage the user.
