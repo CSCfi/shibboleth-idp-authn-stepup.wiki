@@ -1,5 +1,5 @@
 Below is the documentation available for stepup-proxy deployer.
 * [Installation](Installation)
-* [Configuration](Configuration)
+* [Adding a Client](Adding a Client)
 * [API](API)
 
