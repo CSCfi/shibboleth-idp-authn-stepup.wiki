@@ -29,7 +29,7 @@ When SMS bootstrapping is not used claims parameter does not need to be in reque
         "sub":{
            "value":"12345678"
        },
-        "totp_key":{
+        "otp_key":{
            "value":"testdude@testdomain.com"
         }
       }
