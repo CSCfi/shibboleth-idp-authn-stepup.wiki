@@ -12,7 +12,7 @@ When SMS bootstrapping is used the claims parameter must be placed to a signed [
         "sub":{
            "value":"12345678"
        },
-        "totp_key":{
+        "otp_key":{
            "value":"testdude@testdomain.com"
         },
         "mobile":{
